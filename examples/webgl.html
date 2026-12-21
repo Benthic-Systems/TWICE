@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TWICE - WebGL2 synthetic example</title>
+<style>
+  body { margin: 0; padding: 24px; font: 14px/1.5 system-ui, sans-serif; background: #10141a; color: #d7e0ea; }
+  canvas { display: block; background: #18202a; border: 1px solid #2a3646; }
+  button { margin: 12px 8px 12px 0; padding: 6px 14px; }
+  pre { background: #0b0f14; padding: 12px; border: 1px solid #223040; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>TWICE WebGL2 synthetic example</h1>
+<p>Original procedural data only - no game assets. The renderer owns every GPU object
+through its resource tracker; pressing Dispose releases them all.</p>
+<canvas id="canvas" width="512" height="512"></canvas>
+<button id="dispose">Dispose renderer</button>
+<button id="reload">Recreate renderer</button>
+<pre id="status">starting...</pre>
+<script type="module">
+import {
+  buildRenderFrame,
+  cameraForSkeleton,
+  createWebGLRenderer,
+  parseAtlas,
+  parseSkeletonJson,
+} from "../src/index.js";
+import { atlasText, buildPage, PAGE_NAME, skeletonJson } from "./synthetic-data.mjs";
+
+const canvas = document.getElementById("canvas");
+const status = document.getElementById("status");
+const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true });
+if (!gl) throw new Error("WebGL2 is required for this example.");
+
+const skeleton = parseSkeletonJson(skeletonJson);
+const atlas = parseAtlas(atlasText);
+const animation = skeleton.animationByName.get("wave");
+const camera = cameraForSkeleton(skeleton.meta, { width: canvas.width, height: canvas.height });
+
+let renderer = null;
+let raf = 0;
+const started = performance.now();
+
+function show(message, extra = {}) {
+  status.textContent = JSON.stringify({ message, ...extra }, null, 2);
+}
+
+function start() {
+  renderer = createWebGLRenderer({ gl, atlas, images: { [PAGE_NAME]: buildPage() } });
+  show("renderer created", { resources: renderer.resourceStats() });
+  const draw = (now) => {
+    if (!renderer) return;
+    const time = ((now - started) / 1000) % 1;
+    const frame = buildRenderFrame({ skeleton, atlas, animation, time, camera, width: canvas.width, height: canvas.height });
+    const result = renderer.render(frame, { clearColor: [0.09, 0.12, 0.16, 1] });
+    document.getElementById("stats").textContent = `time ${time.toFixed(2)}s | draw calls ${result.drawCalls} | clip draws ${result.clipDraws} | missing pages ${result.missingPages}`;
+    raf = requestAnimationFrame(draw);
+  };
+  raf = requestAnimationFrame(draw);
+}
+
+function stop() {
+  cancelAnimationFrame(raf);
+  if (!renderer) return;
+  renderer.dispose();
+  const resources = renderer.resourceStats();
+  renderer = null;
+  show("renderer disposed", { resources });
+}
+
+document.getElementById("dispose").addEventListener("click", stop);
+document.getElementById("reload").addEventListener("click", () => { stop(); start(); });
+start();
+</script>
+<pre id="stats">frame stats...</pre>
+</body>
+</html>

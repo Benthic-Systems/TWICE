@@ -1,0 +1,44 @@
+{
+  "name": "@benthic-systems/twice",
+  "version": "0.1.0",
+  "description": "An independent, dependency-free WebGL2 skeletal animation renderer.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Benthic Systems",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Benthic-Systems/TWICE.git"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "viewer",
+    "examples/render-synthetic.mjs",
+    "examples/synthetic-data.mjs",
+    "examples/webgl.html",
+    "docs",
+    "README.md",
+    "PROVENANCE.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "keywords": [
+    "spine",
+    "skeletal-animation",
+    "webgl2",
+    "renderer",
+    "2d"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:mutation": "node scripts/run-mutation.mjs",
+    "example": "node examples/render-synthetic.mjs"
+  },
+  "dependencies": {}
+}

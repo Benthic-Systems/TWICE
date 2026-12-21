@@ -1,0 +1,23 @@
+# Changelog
+
+## 0.1.0 - unreleased (experimental)
+
+Initial standalone release preparation of TWICE.
+
+- Independent WebGL2 renderer for native Spine 3.8.99 JSON, with zero runtime
+  dependencies.
+- Public API: parsing, pose and animation, transform/path/IK constraints,
+  frame building and batching, WebGL2 backend with tracked GPU resources, CPU
+  reference rasterizer, camera and UV utilities.
+- Package metadata: MIT license, `exports`, `files`, `engines`, repository;
+  `private` removed.
+- Examples: a Node synthetic renderer (`examples/render-synthetic.mjs`) and a
+  browser WebGL example (`examples/webgl.html`) with disposal.
+- Documentation: API reference, compatibility statement and distribution
+  inventory.
+- WebGL backend added to the root export surface.
+- Declared Node engine is `>=20.11.0` (the example uses `import.meta.dirname`);
+  only Node 24.20.0 has been tested.
+- GitHub-first source distribution; npm publication is deferred.
+- Documentation refresh: 2A-R internal clearance and release authorization
+  recorded; provenance methodology clarified.

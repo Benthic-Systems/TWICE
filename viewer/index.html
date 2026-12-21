@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TWICE - Character Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">TWICE <span class="slash">/</span> <span class="subtitle">Character Viewer</span></div>
+    <label class="field">Character
+      <select id="characterSelect" aria-label="Character"></select>
+    </label>
+    <input id="characterFilter" type="search" placeholder="Filter characters" aria-label="Filter characters">
+    <div id="loadStatus" class="status loading" role="status">Starting...</div>
+  </header>
+  <main id="main">
+    <aside id="leftPanel">
+      <section class="panel">
+        <h2>Skins</h2>
+        <div class="row">
+          <button id="skinsAll" type="button">all</button>
+          <button id="skinsDefault" type="button">default only</button>
+        </div>
+        <div id="skinList" class="checkList"></div>
+      </section>
+      <section class="panel grow">
+        <h2>Attachments</h2>
+        <input id="slotFilter" type="search" placeholder="Filter slots" aria-label="Filter slots">
+        <div class="hint">Unchecked slots are hidden. Hiding a clipping slot disables its clip.</div>
+        <div id="slotList" class="checkList"></div>
+      </section>
+    </aside>
+    <section id="stage">
+      <canvas id="canvas"></canvas>
+      <div id="stageOverlay" class="overlay">
+        <button id="zoomOut" type="button" title="Zoom out">-</button>
+        <button id="zoomIn" type="button" title="Zoom in">+</button>
+        <button id="fit" type="button">Fit</button>
+        <button id="actualSize" type="button">1:1</button>
+        <label><input id="transparentBackground" type="checkbox" checked> Transparent</label>
+        <button id="capture" type="button">Capture PNG</button>
+      </div>
+      <div id="stageHint" class="stageHint">Drag to pan, wheel to zoom.</div>
+    </section>
+    <aside id="rightPanel">
+      <section class="panel">
+        <h2>Animation</h2>
+        <select id="animationSelect" aria-label="Animation"></select>
+        <div class="row">
+          <button id="playPause" type="button">Play</button>
+          <label><input id="loop" type="checkbox" checked> Loop</label>
+          <label>Speed
+            <select id="speed">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="2">2x</option>
+            </select>
+          </label>
+        </div>
+        <input id="timeline" type="range" min="0" max="0" step="0.001" value="0" aria-label="Timeline">
+        <div class="row spread">
+          <span id="timeLabel">0.00 / 0.00 s</span>
+          <span id="fpsLabel"></span>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Statistics</h2>
+        <dl id="statsList" class="stats"></dl>
+      </section>
+      <section class="panel grow">
+        <h2>Compatibility diagnostics <button id="copyDiagnostics" type="button">copy</button></h2>
+        <div id="diagnostics" class="diagnostics"></div>
+      </section>
+    </aside>
+  </main>
+  <div id="result" hidden></div>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
