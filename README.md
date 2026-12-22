@@ -3,7 +3,7 @@
 An independent, dependency-free WebGL2 skeletal animation renderer for native
 Spine 3.8.99 JSON data, built by Benthic Systems.
 
-Version 0.1.0 - experimental. Not yet published. No complete Spine runtime
+Version 0.1.1 - experimental. Not yet published. No complete Spine runtime
 parity is claimed. Milestone 2A-R is cleared under the project's internal
 acceptance standard (2026-12-21); that clearance is not an independent legal
 determination.

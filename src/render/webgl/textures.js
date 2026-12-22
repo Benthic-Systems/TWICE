@@ -12,7 +12,7 @@ function filterName(value) {
 export function createPageTexture(gl, tracker, { image, pma = false, filterMin = "linear", filterMag = "linear" }) {
   const isRaw = Boolean(image && typeof image === "object" && image.data && (image.data instanceof Uint8ClampedArray || image.data instanceof Uint8Array));
   const texture = gl.createTexture();
-  tracker.track("texture", texture);
+  const resourceId = tracker.track("texture", texture);
   gl.bindTexture(gl.TEXTURE_2D, texture);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
@@ -27,5 +27,5 @@ export function createPageTexture(gl, tracker, { image, pma = false, filterMin =
   }
   const error = gl.getError();
   if (error !== gl.NO_ERROR) throw new Error(`Texture upload failed with WebGL error ${error}.`);
-  return { texture, pma, filterMin: filterName(filterMin), filterMag: filterName(filterMag) };
+  return { texture, resourceId, pma, filterMin: filterName(filterMin), filterMag: filterName(filterMag) };
 }

@@ -1,6 +1,6 @@
 # TWICE Public API
 
-Version: 0.1.0 (experimental)
+Version: 0.1.1 (experimental)
 Status: pre-release. Not published.
 
 ## Stability statement
@@ -15,7 +15,7 @@ Status: pre-release. Not published.
   only. 1.0.0 will freeze the documented surface.
 - Exported **constants** are part of the API by name; their values may change
   when the underlying data format or diagnostics evolve.
-- v0.1.0 is experimental: it is feature-complete for the documented feature
+- v0.1.1 is experimental: it is feature-complete for the documented feature
   set but has no long-term support promise.
 
 ## Quick start
@@ -200,5 +200,5 @@ renderer.resourceStats();    // { total: 0 } afterwards
 |---|---|
 | `createWebGLRenderer(...)` | The WebGL2 renderer (see above). |
 | `ResourceTracker` | Tracks and releases every GPU object; `stats()` reports live counts. |
-| `createPageTexture(gl, tracker, { image, pma?, filterMin?, filterMag? })` | Upload one atlas page texture. |
+| `createPageTexture(gl, tracker, { image, pma?, filterMin?, filterMag? })` | Upload one atlas page texture. Returns `{ texture, resourceId, pma, filterMin, filterMag }`; `resourceId` is the tracker handle for releasing it. |
 | `MESH_VERTEX_SHADER`, `MESH_FRAGMENT_SHADER`, `CLIP_VERTEX_SHADER`, `CLIP_FRAGMENT_SHADER` | Shader sources used by the backend. |

@@ -1,6 +1,6 @@
 # TWICE Compatibility
 
-Version: 0.1.0 (experimental)
+Version: 0.1.1 (experimental)
 
 **No complete Spine runtime parity is claimed.** TWICE is an independent
 implementation derived from public format documentation and standard

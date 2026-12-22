@@ -1,6 +1,6 @@
 # Distribution
 
-Version 0.1.0 (experimental)
+Version 0.1.1 (experimental)
 
 ## Package identity
 
@@ -9,7 +9,7 @@ Version 0.1.0 (experimental)
 | Project name | TWICE |
 | Package name | `@benthic-systems/twice` (provisional) |
 | Publisher | Benthic Systems |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | License | MIT |
 | Description | An independent, dependency-free WebGL2 skeletal animation renderer. |
 | Module format | ESM only (`"type": "module"`) |
